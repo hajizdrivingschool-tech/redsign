@@ -3,6 +3,8 @@
   var page = document.documentElement.dataset;
   page.theme = 'light';
   page.palette = 'sabah';
+  // A link to questions, not to the home page
+  if (location.hash.length > 2) page.opening = '';
   try {
     if (localStorage.getItem('dq-theme') === 'dark') page.theme = 'dark';
     page.palette = localStorage.getItem('dq-palette') || page.palette;

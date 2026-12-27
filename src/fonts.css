@@ -1,0 +1,21 @@
+/* Loaded after the code, so the buttons work sooner on slow internet */
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-600.css';
+
+/* Noto Kufi Arabic with only the letters and weights of this site, so it comes quickly */
+@font-face {
+  font-family: 'Noto Kufi Arabic Variable';
+  src: url('./fonts/kufi-arabic.woff2') format('woff2');
+  font-weight: 600 800;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+200C-200F;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic Variable';
+  src: url('./fonts/kufi-latin.woff2') format('woff2');
+  font-weight: 600 800;
+  font-display: swap;
+  unicode-range: U+0020-00FF, U+2013, U+2019;
+}

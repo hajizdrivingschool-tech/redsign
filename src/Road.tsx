@@ -29,12 +29,17 @@ export function Road({ categories }: { categories: Category[] }) {
   // The picture is there at once. The 3D sign takes its place only when it comes quickly
   useEffect(() => {
     const net = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    if (!signs.length || calm() || net?.saveData || net?.effectiveType?.includes('2g')) return;
-    const since = Date.now();
+    if (!signs.length || calm() || net?.saveData || (net?.effectiveType && net.effectiveType !== '4g')) return;
     let left = false;
     let made: SignModel | null = null;
     void (async () => {
       try {
+        // The page itself comes first
+        if (document.readyState !== 'complete')
+          await new Promise((done) => window.addEventListener('load', done, { once: true }));
+        const since = Date.now();
+        // The back of the sign is written with this font
+        await import('./fonts.css');
         const { startSign } = await import('./sign3d');
         if (left || !box.current || Date.now() - since > 8000) return;
         made = startSign(box.current, setBack);

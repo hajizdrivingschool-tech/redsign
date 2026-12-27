@@ -3,7 +3,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import ts from 'typescript-eslint';
 
 export default ts.config(
-  { ignores: ['dist/**', 'node_modules/**', '.wrangler/**', 'public/**'] },
+  { ignores: ['dist/**', 'node_modules/**', '.wrangler/**', 'public/**', 'src/sw.js', 'scripts/**'] },
   js.configs.recommended,
   ...ts.configs.recommended,
   {

@@ -1,9 +1,4 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/noto-kufi-arabic/wght.css';
-@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
-@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
-@import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
-@import '@fontsource/ibm-plex-sans-arabic/latin-600.css';
 
 /* The colors of a Lebanese road: asphalt, blue signs, yellow lines */
 @theme {
@@ -231,6 +226,17 @@
   --color-hair: #2b5762;
   --color-link: #86e0e4;
   --color-hover: #1f4d59;
+}
+
+/* Someone who opens a link to questions sees this until they are ready, not the home page */
+#wait {
+  display: none;
+}
+[data-opening] #wait {
+  display: block;
+}
+[data-opening] #root {
+  display: none;
 }
 
 @layer base {

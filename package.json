@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && tsc -p worker && vite build",
+    "build": "tsc && tsc -p worker && vite build && node scripts/finish-build.mjs",
     "deploy": "wrangler deploy",
     "test": "vitest run",
     "lint": "eslint . --max-warnings 0",
@@ -14,7 +14,6 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@fontsource-variable/noto-kufi-arabic": "^6.0.0",
     "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
