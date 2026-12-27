@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { keep } from './quiz';
+import { nowPalette, paintBar, palettes, setPalette } from './palette';
 import { buzz, setSound, soundIsOn } from './sound';
 import { t } from './text';
 
@@ -21,6 +22,7 @@ export function ThemeButton() {
   const change = () => {
     const next = dark ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
+    paintBar();
     keep('localStorage', 'dq-theme', next);
     setDark(!dark);
   };
@@ -59,6 +61,44 @@ export function SoundButton() {
         />
       </svg>
       {t.sound}
+    </button>
+  );
+}
+
+// Every press shows the next colors
+export function PaletteButton() {
+  const [at, setAt] = useState(nowPalette);
+  const change = () => {
+    const next = (at + 1) % palettes.length;
+    setPalette(next);
+    setAt(next);
+  };
+  return (
+    <button type="button" className="chip" onClick={change}>
+      <span className="flex overflow-hidden rounded-full border border-current" aria-hidden="true">
+        <span className="h-4 w-2 bg-line" />
+        <span className="h-4 w-2 bg-sign" />
+      </span>
+      {t.color}: {palettes[at].name}
+    </button>
+  );
+}
+
+// Asks first, so a wrong tap does not lose the answers
+export function RestartButton({ text, ask, onRestart }: { text: string; ask: string; onRestart: () => void }) {
+  return (
+    <button type="button" className="chip" onClick={() => window.confirm(ask) && onRestart()}>
+      <svg
+        viewBox="0 0 20 20"
+        className="size-4.5 fill-none stroke-current"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 10a6 6 0 1 0 2-4.5M6 2v4h4" />
+      </svg>
+      {text}
     </button>
   );
 }

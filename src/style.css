@@ -10,6 +10,12 @@
   --color-*: initial;
   --color-white: #fff;
   --color-asphalt: #23282f;
+  /* The top of the pages, and what is written on it */
+  --color-sky: var(--color-asphalt);
+  --color-on-sky: #fff;
+  --color-brand: var(--color-line);
+  --color-hill: #333b45;
+  --color-hill-far: #2b323b;
   --color-sign: #0b4da2;
   --color-sign-dark: #083b7e;
   --color-line: #f8b90c;
@@ -31,6 +37,7 @@
   --color-night: #14181d;
   --color-off: #4a5563;
   --color-lamp-red: #ff4a55;
+  --color-lamp-yellow: #f8b90c;
   --color-lamp-green: #2fd673;
   /* Arabic needs more room between lines */
   --text-sm--line-height: 1.7;
@@ -59,6 +66,171 @@
   --color-green-bg: #16341f;
   --color-red: #ffb3ba;
   --color-red-bg: #42191f;
+}
+
+/* The other palettes. public/theme.js picks one before the page is drawn */
+/* Highway: the green signs of the autostrad */
+[data-palette='highway'] {
+  --color-asphalt: #14261f;
+  --color-hill: #20392f;
+  --color-hill-far: #1a3028;
+  --color-sign: #0a5c46;
+  --color-sign-dark: #074433;
+  --color-line: #ffd23f;
+  --color-page: #e5eee9;
+  --color-edge: #6f867c;
+  --color-hair: #c6d6ce;
+  --color-link: #0a5c46;
+  --color-hover: #dcefe6;
+}
+[data-theme='dark'][data-palette='highway'] {
+  --color-asphalt: #08120e;
+  --color-page: #121c18;
+  --color-card: #1d2b25;
+  --color-edge: #7d958a;
+  --color-hair: #33473e;
+  --color-link: #8fe0c0;
+  --color-hover: #26382f;
+}
+/* Sea: the coast road in Tyre */
+[data-palette='deep'] {
+  --color-asphalt: #0e2a40;
+  --color-hill: #1a3e59;
+  --color-hill-far: #14344d;
+  --color-sign: #0a6478;
+  --color-sign-dark: #074b5b;
+  --color-line: #ff9270;
+  --color-page: #e3eef2;
+  --color-edge: #688494;
+  --color-hair: #c3d5dd;
+  --color-link: #0a6478;
+  --color-hover: #d9edf2;
+}
+[data-theme='dark'][data-palette='deep'] {
+  --color-asphalt: #06131e;
+  --color-page: #0f1d28;
+  --color-card: #1a2c3a;
+  --color-edge: #7690a0;
+  --color-hair: #304656;
+  --color-link: #8bd8ea;
+  --color-hover: #233a4a;
+}
+/* Morning: a clear sky, green hills and blue road signs */
+[data-palette='sabah'] {
+  --color-sky: #a5d8f3;
+  --color-on-sky: #12324a;
+  --color-brand: #0b4da2;
+  --color-asphalt: #4b6580;
+  --color-hill: #6fae7b;
+  --color-hill-far: #9ccb9b;
+  --color-sign: #0b4da2;
+  --color-sign-dark: #083b7e;
+  --color-line: #ffc21a;
+  --color-page: #e6f3fb;
+  --color-card: #fafdff;
+  --color-ink: #12324a;
+  --color-quiet: #44617a;
+  --color-edge: #6a879d;
+  --color-hair: #c4dbe9;
+  --color-link: #0b4da2;
+  --color-hover: #dcebfa;
+}
+[data-theme='dark'][data-palette='sabah'] {
+  --color-sky: #173a55;
+  --color-on-sky: #f1f8fd;
+  --color-brand: #ffd05a;
+  --color-asphalt: #0f2130;
+  --color-hill: #28523f;
+  --color-hill-far: #21433f;
+  --color-sign: #0b4da2;
+  --color-sign-dark: #083b7e;
+  --color-line: #ffc21a;
+  --color-page: #122636;
+  --color-card: #1d3649;
+  --color-ink: #eaf4fb;
+  --color-quiet: #adc5d6;
+  --color-edge: #7b97ab;
+  --color-hair: #34526a;
+  --color-link: #a3cfff;
+  --color-hover: #274660;
+}
+/* Sun: a yellow sky and navy signs */
+[data-palette='shams'] {
+  --color-sky: #ffd047;
+  --color-on-sky: #17304f;
+  --color-brand: #17407a;
+  --color-asphalt: #2f5486;
+  --color-hill: #f0a02c;
+  --color-hill-far: #fbb93a;
+  --color-sign: #17407a;
+  --color-sign-dark: #0f2e5a;
+  --color-line: #ffffff;
+  --color-page: #fff4d1;
+  --color-card: #fffdf5;
+  --color-ink: #17304f;
+  --color-quiet: #5d5a45;
+  --color-edge: #8c8361;
+  --color-hair: #eadcae;
+  --color-link: #17407a;
+  --color-hover: #fdebb0;
+}
+[data-theme='dark'][data-palette='shams'] {
+  --color-sky: #4a3410;
+  --color-on-sky: #fff6dc;
+  --color-brand: #ffd047;
+  --color-asphalt: #152a48;
+  --color-hill: #7a5217;
+  --color-hill-far: #62420f;
+  --color-sign: #17407a;
+  --color-sign-dark: #0f2e5a;
+  --color-line: #ffffff;
+  --color-page: #2b200d;
+  --color-card: #3d2f17;
+  --color-ink: #fdf3da;
+  --color-quiet: #d6c49a;
+  --color-edge: #a08d60;
+  --color-hair: #5e4a26;
+  --color-link: #ffd97a;
+  --color-hover: #513f20;
+}
+/* Sea: turquoise water and teal signs */
+[data-palette='bahr'] {
+  --color-sky: #5fd0cf;
+  --color-on-sky: #0b3b47;
+  --color-brand: #0a4d60;
+  --color-asphalt: #0f5567;
+  --color-hill: #1f97a1;
+  --color-hill-far: #38b3b8;
+  --color-sign: #0a5d73;
+  --color-sign-dark: #074656;
+  --color-line: #ffd166;
+  --color-page: #dff5f3;
+  --color-card: #f9fffe;
+  --color-ink: #0b3b47;
+  --color-quiet: #3f6670;
+  --color-edge: #64898f;
+  --color-hair: #bcdedc;
+  --color-link: #0a5d73;
+  --color-hover: #d3f0ee;
+}
+[data-theme='dark'][data-palette='bahr'] {
+  --color-sky: #0c4a56;
+  --color-on-sky: #eefcfb;
+  --color-brand: #ffd166;
+  --color-asphalt: #082a34;
+  --color-hill: #12707a;
+  --color-hill-far: #0f5d67;
+  --color-sign: #0a5d73;
+  --color-sign-dark: #074656;
+  --color-line: #ffd166;
+  --color-page: #0c2a33;
+  --color-card: #163d48;
+  --color-ink: #e8f9f8;
+  --color-quiet: #a9cdd0;
+  --color-edge: #739ba1;
+  --color-hair: #2b5762;
+  --color-link: #86e0e4;
+  --color-hover: #1f4d59;
 }
 
 @layer base {
@@ -95,7 +267,7 @@
     outline-offset: 3px;
   }
   header :focus-visible {
-    outline-color: var(--color-line);
+    outline-color: currentColor;
   }
 }
 
@@ -143,7 +315,7 @@
     color: #1b2027;
   }
   .button.yellow:hover {
-    background: #ffcb3d;
+    background: color-mix(in srgb, var(--color-line) 80%, white);
   }
   /* A small button on asphalt */
   .chip {
@@ -152,67 +324,95 @@
     gap: 0.5rem;
     min-height: 2.75rem;
     padding-inline: 0.75rem;
-    border: 1.5px solid var(--color-post);
+    border: 1.5px solid color-mix(in srgb, currentColor 65%, transparent);
     border-radius: 8px;
-    color: #fff;
     font-size: 0.875rem;
     font-weight: 600;
     line-height: 1;
   }
   .chip:hover {
-    border-color: var(--color-line);
+    border-color: currentColor;
   }
 
   /* Asphalt with the yellow line of the middle */
   .road {
-    position: relative;
     background: var(--color-asphalt);
     color: #fff;
   }
-  .road::after {
+  .sky {
+    background: var(--color-sky);
+    color: var(--color-on-sky);
+  }
+  /* A strip of road at the edge */
+  .dashes {
+    position: relative;
+  }
+  .dashes::after,
+  .middle {
     content: '';
     position: absolute;
     inset: auto 0 0;
-    height: 5px;
-    background: repeating-linear-gradient(90deg, var(--color-line) 0 34px, transparent 34px 58px);
+    height: 14px;
+    background:
+      repeating-linear-gradient(90deg, var(--color-line) 0 34px, transparent 34px 58px) 0 50% / 100% 5px no-repeat,
+      var(--color-asphalt);
   }
-  .road.from-top::after {
+  .dashes.from-top::after {
     inset: 0 0 auto;
   }
 
+  .scene {
+    --road: 4.75rem;
+  }
   .hills {
     position: absolute;
-    bottom: 5px;
+    bottom: var(--road);
     left: 0;
     width: calc(100% + 900px);
     height: 9rem;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 144' preserveAspectRatio='none'%3E%3Cpath fill='%23333b45' d='M0 144V96q70-34 150-20 60 10 110-14 90-44 180 4 70 34 130 12 80-30 160 2 70 28 170 16v48z'/%3E%3C/svg%3E")
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 144' preserveAspectRatio='none'%3E%3Cpath fill='%23333b45' d='M0 144V96q70-34 150-20 60 10 110-14 90-44 180 4 70 34 130 12 80-30 160 2 70 28 170 16v48z'/%3E%3C/svg%3E")
       repeat-x 0 100%/900px 6.5rem;
+    background: var(--color-hill);
     animation: hills 60s linear infinite;
   }
   .hills.far {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 144' preserveAspectRatio='none'%3E%3Cpath fill='%232b323b' d='M0 144V70q60-50 130-26 60 20 120-14 70-42 140 10 60 40 130 10 90-46 170 6 60 34 110 10 60-26 100 4v74z'/%3E%3C/svg%3E");
-    background-size: 900px 9rem;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 144' preserveAspectRatio='none'%3E%3Cpath fill='%232b323b' d='M0 144V70q60-50 130-26 60 20 120-14 70-42 140 10 60 40 130 10 90-46 170 6 60 34 110 10 60-26 100 4v74z'/%3E%3C/svg%3E");
+    background: var(--color-hill-far);
+    mask-size: 900px 9rem;
     animation-duration: 110s;
   }
-  .vehicle {
+  /* Two lanes. The far one is a little smaller and goes the other way */
+  .lanes {
     position: absolute;
-    bottom: -3px;
-    left: 0;
-    width: 9rem;
-    max-width: none;
+    inset: auto 0 0;
+    height: var(--road);
+    background: var(--color-asphalt);
     pointer-events: none;
-    transform: translateX(-12rem);
-    animation: drive 20s linear infinite backwards;
   }
-  .vehicle:nth-of-type(2) {
-    animation-delay: 5s;
+  .middle {
+    inset: 1.9rem 0 auto;
+    height: 5px;
   }
-  .vehicle:nth-of-type(3) {
-    animation-delay: 10s;
+  .vehicle {
+    --long: 7.5rem;
+    position: absolute;
+    bottom: 0.1rem;
+    left: 0;
+    width: var(--long);
+    max-width: none;
+    transform: translateX(-100%);
+    animation: drive 10s linear infinite;
   }
-  .vehicle:nth-of-type(4) {
-    animation-delay: 15s;
+  .vehicle.away {
+    --long: 6rem;
+    bottom: 2.6rem;
+    animation: away 13s linear infinite;
+  }
+  .vehicle:nth-of-type(3n + 2) {
+    animation-delay: -3.6s;
+  }
+  .vehicle:nth-of-type(3n) {
+    animation-delay: -7s;
   }
   .still .hills,
   .still .vehicle {
@@ -221,7 +421,7 @@
   /* The sign beside the road: first a picture, then the 3D one in its place */
   .stand {
     position: absolute;
-    bottom: 5px;
+    bottom: var(--road);
     inset-inline-end: max(1rem, calc(50% - 33rem));
     width: 9.5rem;
     height: 14.5rem;
@@ -259,8 +459,26 @@
     visibility: hidden;
   }
   @media (min-width: 48rem) {
+    .scene {
+      --road: 5.75rem;
+    }
+    .middle {
+      inset-block-start: 2.3rem;
+    }
     .vehicle {
-      width: 12rem;
+      --long: 9.5rem;
+      animation-duration: 15s;
+    }
+    .vehicle.away {
+      --long: 7.5rem;
+      bottom: 3.2rem;
+      animation-duration: 19s;
+    }
+    .vehicle:nth-of-type(3n + 2) {
+      animation-delay: -5.5s;
+    }
+    .vehicle:nth-of-type(3n) {
+      animation-delay: -10.4s;
     }
     .stand {
       width: 11rem;
@@ -325,11 +543,18 @@
 }
 @keyframes drive {
   from {
-    transform: translateX(-12rem);
+    transform: translateX(-100%);
   }
-  24%,
   to {
     transform: translateX(100vw);
+  }
+}
+@keyframes away {
+  from {
+    transform: translateX(100vw) scaleX(-1);
+  }
+  to {
+    transform: translateX(-100%) scaleX(-1);
   }
 }
 @keyframes shake {
@@ -373,7 +598,13 @@
     animation: none !important;
     transition: none !important;
   }
-  .vehicle:nth-of-type(1) {
-    transform: translateX(56vw);
+  .vehicle:nth-of-type(4) {
+    transform: translateX(8vw);
+  }
+  .vehicle:nth-of-type(5) {
+    transform: translateX(58vw);
+  }
+  .vehicle:nth-of-type(2) {
+    transform: translateX(66vw) scaleX(-1);
   }
 }

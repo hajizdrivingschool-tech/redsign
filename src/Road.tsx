@@ -3,7 +3,8 @@ import { Category, keep, read, shuffle } from './quiz';
 import type { SignModel } from './sign3d';
 import { t } from './text';
 
-const vehicles = ['practical', 'small-bus', 'motorcycles', 'trucks'];
+const farLane = ['trucks', 'car-white', 'motorcycles'];
+const nearLane = ['practical', 'small-bus', 'car-blue'];
 const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
 // All the signs of the site, with the meaning from their own question. The first one is the stop sign
@@ -15,7 +16,7 @@ function signsOf(categories: Category[]) {
   return shuffle(signs).sort((a, b) => isStop(b.image) - isStop(a.image));
 }
 
-// The road on the home page: vehicles take turns, hills go by, and one sign stands beside it
+// The road on the home page: cars go both ways, hills go by, and one sign stands beside it
 export function Road({ categories }: { categories: Category[] }) {
   const signs = useMemo(() => signsOf(categories), [categories]);
   const [at, setAt] = useState(0);
@@ -69,31 +70,39 @@ export function Road({ categories }: { categories: Category[] }) {
 
   return (
     <>
-      <div className={`scene road relative h-60 overflow-hidden md:h-68 ${moving ? '' : 'still'}`}>
+      <div className={`scene relative h-76 overflow-hidden md:h-88 ${moving ? '' : 'still'}`}>
         <i className="hills far" />
         <i className="hills" />
         <div ref={box} className={`stand ${model ? 'ready' : ''}`}>
           <img src={signs[at].image} alt="" />
         </div>
-        {vehicles.map((name) => (
-          <img key={name} className="vehicle" src={`/images/categories/${name}.svg`} alt="" />
-        ))}
+        <div className="lanes">
+          {farLane.map((name) => (
+            <img key={name} className="vehicle away" src={`/images/categories/${name}.svg`} alt="" />
+          ))}
+          <i className="middle" />
+          {nearLane.map((name) => (
+            <img key={name} className="vehicle" src={`/images/categories/${name}.svg`} alt="" />
+          ))}
+        </div>
       </div>
-      <div className="wrap flex flex-wrap items-center gap-2 pt-4 pb-5">
-        <p role="status" className="flex-[1_1_100%] font-semibold md:me-2 md:flex-initial">
-          {back ? signs[at].meaning : t.guess}
-        </p>
-        <button type="button" className="chip" onClick={flip}>
-          {t.flip}
-        </button>
-        <button type="button" className="chip" onClick={another}>
-          {t.another}
-        </button>
-        {!calm() && (
-          <button type="button" className="chip" onClick={move}>
-            {moving ? t.pause : t.play}
+      <div className="road">
+        <div className="wrap flex flex-wrap items-center gap-2 pt-3 pb-5">
+          <p role="status" className="flex-[1_1_100%] font-semibold md:me-2 md:flex-initial">
+            {back ? signs[at].meaning : t.guess}
+          </p>
+          <button type="button" className="chip" onClick={flip}>
+            {t.flip}
           </button>
-        )}
+          <button type="button" className="chip" onClick={another}>
+            {t.another}
+          </button>
+          {!calm() && (
+            <button type="button" className="chip" onClick={move}>
+              {moving ? t.pause : t.play}
+            </button>
+          )}
+        </div>
       </div>
     </>
   );

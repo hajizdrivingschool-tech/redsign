@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { App } from '../src/App';
 import { categories } from '../src/data';
+import { palettes } from '../src/palette';
 
 const bus = categories[4];
 const open = (hash = '') => {
@@ -146,4 +147,50 @@ test('every load mixes the questions and their options, but keeps what was answe
   expect(places().slice(0, 2)).toEqual(answered);
   expect(light(6).contains('go') && light(2).contains('stop')).toBe(true);
   expect(options()[6].slice(0, 9)).toBe(before[6].slice(0, 9));
+});
+
+test('the color button goes through all the palettes and is remembered', () => {
+  open();
+  const button = () => screen.getByRole('button', { name: /اللون/ });
+  const seen = palettes.map(() => {
+    const name = button().textContent;
+    fireEvent.click(button());
+    return name;
+  });
+  expect(new Set(seen).size).toBe(palettes.length);
+  expect(button().textContent).toBe(seen[0]);
+  fireEvent.click(button());
+  expect(localStorage.getItem('dq-palette')).toBe(palettes[1].id);
+  open();
+  expect(button().textContent).toBe(seen[1]);
+});
+
+test('restart at the start of the questions asks first, then clears this part only', () => {
+  open('#/small-buses/1');
+  pick(0, true);
+  const press = () => fireEvent.click(screen.getByRole('button', { name: 'ابدأ من جديد' }));
+  window.confirm = vi.fn(() => false);
+  press();
+  expect(screen.getByText('جاوبت على 1 من 31')).toBeTruthy();
+  window.confirm = vi.fn(() => true);
+  press();
+  expect(screen.getByText('جاوبت على 0 من 31')).toBeTruthy();
+  expect(localStorage.getItem('dq-best:Small buses:0')).toBe('1');
+});
+
+test('home can restart everything, and keeps the chosen colors', () => {
+  open();
+  expect(screen.queryByRole('button', { name: 'أعد كل الأسئلة' })).toBeNull();
+  open('#/small-buses/1');
+  pick(0, true);
+  localStorage.setItem('dq-best:Traffic signs:0', '22');
+  localStorage.setItem('dq-palette', 'shams');
+  open();
+  window.confirm = vi.fn(() => true);
+  fireEvent.click(screen.getByRole('button', { name: 'أعد كل الأسئلة' }));
+  expect(screen.queryByText(/^صح/)).toBeNull();
+  expect(screen.queryByRole('link', { name: /أكمل/ })).toBeNull();
+  expect(localStorage.getItem('dq-palette')).toBe('shams');
+  open('#/small-buses/1');
+  expect(screen.getByText('جاوبت على 0 من 31')).toBeTruthy();
 });

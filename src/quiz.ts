@@ -76,6 +76,19 @@ export const fresh = (category: Category, places: number[]): Item[] =>
 const placesOf = (place: Place) => Array.from({ length: sizeOf(place) }, (_, k) => place.part * partSize + k);
 export const allOf = (place: Place) => fresh(place.category, placesOf(place));
 
+// Forgets every answer and result. The colors and the sound stay as they were chosen
+export function forgetAll() {
+  for (const store of ['localStorage', 'sessionStorage'] as const) {
+    try {
+      Object.keys(window[store])
+        .filter((key) => /^dq-(best:|now:|last$)/.test(key))
+        .forEach((key) => window[store].removeItem(key));
+    } catch {
+      // Nothing was kept
+    }
+  }
+}
+
 // Answers stay after a refresh, until the browser tab is closed
 const nowKey = ({ category, part }: Place) => `dq-now:${category.title.en}:${part}`;
 export const saveItems = (place: Place, items: Item[]) => keep('sessionStorage', nowKey(place), JSON.stringify(items));

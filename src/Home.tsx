@@ -1,12 +1,19 @@
-import { useEffect } from 'react';
-import { Skip, ThemeButton } from './Header';
-import { bestOf, Category, link, nameOf, parse, read } from './quiz';
+import { useEffect, useState } from 'react';
+import { PaletteButton, RestartButton, Skip, ThemeButton } from './Header';
+import { bestOf, Category, forgetAll, link, nameOf, parse, read } from './quiz';
 import { Road } from './Road';
 import { brand, t } from './text';
 
 export function Home({ categories }: { categories: Category[] }) {
   const total = categories.reduce((sum, c) => sum + c.questions.length, 0);
   const last = parse(read('localStorage', 'dq-last') ?? '', categories);
+  const started = last || categories.some((category) => bestOf(category) > 0);
+  // Draws the page again without the old results
+  const [, setTimes] = useState(0);
+  const restart = () => {
+    forgetAll();
+    setTimes((times) => times + 1);
+  };
   useEffect(() => {
     document.title = t.title;
   }, []);
@@ -14,25 +21,33 @@ export function Home({ categories }: { categories: Category[] }) {
   return (
     <>
       <Skip />
-      <header className="bg-asphalt pt-5 text-white md:pt-6">
+      <header className="sky pt-5 md:pt-6">
         <div className="wrap">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="font-sign leading-[1.4] font-semibold text-line" dir="ltr">
+            <p className="font-sign leading-[1.4] font-semibold text-brand" dir="ltr">
               {brand}
             </p>
-            <ThemeButton />
+            <span className="flex gap-2">
+              <PaletteButton />
+              <ThemeButton />
+            </span>
           </div>
           <h1 tabIndex={-1} className="mt-3 max-w-[18em] text-3xl font-extrabold text-balance md:text-5xl">
             {t.headline}
           </h1>
-          <p className="mt-2 mb-5 text-lg text-soft">{t.lead(total)}</p>
-          {last && (
-            <a className="button yellow" href={link(last)}>
-              {t.resume}
-              <span className="text-sm font-normal">
-                {last.category.title.ar}، <bdi dir="ltr">{nameOf(last)}</bdi>
-              </span>
-            </a>
+          <p className="mt-2 mb-5 text-lg opacity-90">{t.lead(total)}</p>
+          {started && (
+            <div className="mb-5 flex flex-wrap items-center gap-3">
+              {last && (
+                <a className="button yellow" href={link(last)}>
+                  {t.resume}
+                  <span className="text-sm font-normal">
+                    {last.category.title.ar}، <bdi dir="ltr">{nameOf(last)}</bdi>
+                  </span>
+                </a>
+              )}
+              <RestartButton text={t.restartAll} ask={t.askRestartAll} onRestart={restart} />
+            </div>
           )}
         </div>
         <Road categories={categories} />
@@ -44,7 +59,7 @@ export function Home({ categories }: { categories: Category[] }) {
           ))}
         </ul>
       </main>
-      <footer className="road from-top flex-1 pt-6 pb-8 text-center">
+      <footer className="road dashes from-top flex-1 pt-8 pb-8 text-center">
         <p className="wrap">
           {t.luck}
           <br />

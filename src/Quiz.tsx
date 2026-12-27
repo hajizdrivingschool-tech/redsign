@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Skip, SoundButton, ThemeButton } from './Header';
+import { PaletteButton, RestartButton, Skip, SoundButton, ThemeButton } from './Header';
 import { QuestionCard } from './QuestionCard';
 import {
   allOf,
@@ -60,7 +60,7 @@ export function Quiz({ place }: { place: Place }) {
   return (
     <>
       <Skip />
-      <header className="road pt-3 pb-5">
+      <header className="sky dashes pt-3 pb-9">
         <div className="wrap narrow">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <a
@@ -87,6 +87,10 @@ export function Quiz({ place }: { place: Place }) {
           <h1 ref={title} tabIndex={-1} className="mt-3 text-3xl font-extrabold text-balance md:text-5xl">
             {category.title.ar}
           </h1>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <RestartButton text={t.restart} ask={t.askRestart} onRestart={() => begin(allOf(place), false)} />
+            <PaletteButton />
+          </div>
         </div>
       </header>
       <main className="wrap narrow w-full flex-1">

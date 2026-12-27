@@ -87,7 +87,7 @@ function Light({ state, fresh }: { state: 'stop' | 'wait' | 'go'; fresh: boolean
     <svg viewBox="0 0 26 62" className={`light ${state} ms-auto w-6.5 flex-none`} aria-hidden="true">
       <rect width="26" height="62" rx="8" className="fill-night stroke-edge" />
       {lamp('stop', 13, 'fill-lamp-red')}
-      {lamp('wait', 31, 'fill-line')}
+      {lamp('wait', 31, 'fill-lamp-yellow')}
       {lamp('go', 49, 'fill-lamp-green')}
     </svg>
   );
