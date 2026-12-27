@@ -1,0 +1,379 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/noto-kufi-arabic/wght.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-600.css';
+
+/* The colors of a Lebanese road: asphalt, blue signs, yellow lines */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-asphalt: #23282f;
+  --color-sign: #0b4da2;
+  --color-sign-dark: #083b7e;
+  --color-line: #f8b90c;
+  --color-post: #8b96a3;
+  --color-soft: #d5dbe2;
+  --color-page: #e6ebf0;
+  --color-card: #fff;
+  --color-ink: #1b2027;
+  --color-quiet: #525c68;
+  --color-edge: #7d8894;
+  --color-hair: #cdd5dd;
+  --color-link: #0b4da2;
+  --color-hover: #e3ecf8;
+  --color-green: #12693c;
+  --color-green-bg: #e0f3e8;
+  --color-red: #a81526;
+  --color-red-bg: #fce6e8;
+  /* The traffic light */
+  --color-night: #14181d;
+  --color-off: #4a5563;
+  --color-lamp-red: #ff4a55;
+  --color-lamp-green: #2fd673;
+  /* Arabic needs more room between lines */
+  --text-sm--line-height: 1.7;
+  --text-lg--line-height: 1.7;
+  --text-xl--line-height: 1.4;
+  --text-2xl--line-height: 1.4;
+  --text-3xl--line-height: 1.4;
+  --text-5xl--line-height: 1.4;
+  --font-sign: 'Noto Kufi Arabic Variable', Tahoma, Arial, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+}
+
+/* The same road at night. Closer things are lighter */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-asphalt: #0c0f13;
+  --color-page: #181d23;
+  --color-card: #252c34;
+  --color-ink: #edf1f5;
+  --color-quiet: #b0bac5;
+  --color-edge: #7f8b98;
+  --color-hair: #3d4752;
+  --color-link: #a3c8ff;
+  --color-hover: #2f3a47;
+  --color-green: #8ae0ad;
+  --color-green-bg: #16341f;
+  --color-red: #ffb3ba;
+  --color-red-bg: #42191f;
+}
+
+@layer base {
+  html {
+    background: var(--color-asphalt);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  #root {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-sign);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  h1:focus {
+    outline: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 3px;
+  }
+  header :focus-visible {
+    outline-color: var(--color-line);
+  }
+}
+
+@layer components {
+  .wrap {
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  .narrow {
+    max-width: 46rem;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 1.25rem;
+    border: 2px solid var(--color-link);
+    border-radius: 8px;
+    background: var(--color-card);
+    color: var(--color-link);
+    font-weight: 600;
+    line-height: 1.4;
+    transition: background-color 0.18s ease-out;
+  }
+  .button:hover {
+    background: var(--color-hover);
+  }
+  .button.blue {
+    border-color: var(--color-sign);
+    background: var(--color-sign);
+    color: #fff;
+  }
+  .button.blue:hover {
+    background: var(--color-sign-dark);
+  }
+  .button.yellow {
+    flex-direction: column;
+    align-items: flex-start;
+    border-color: var(--color-line);
+    background: var(--color-line);
+    color: #1b2027;
+  }
+  .button.yellow:hover {
+    background: #ffcb3d;
+  }
+  /* A small button on asphalt */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem;
+    border: 1.5px solid var(--color-post);
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .chip:hover {
+    border-color: var(--color-line);
+  }
+
+  /* Asphalt with the yellow line of the middle */
+  .road {
+    position: relative;
+    background: var(--color-asphalt);
+    color: #fff;
+  }
+  .road::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 5px;
+    background: repeating-linear-gradient(90deg, var(--color-line) 0 34px, transparent 34px 58px);
+  }
+  .road.from-top::after {
+    inset: 0 0 auto;
+  }
+
+  .hills {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: calc(100% + 900px);
+    height: 9rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 144' preserveAspectRatio='none'%3E%3Cpath fill='%23333b45' d='M0 144V96q70-34 150-20 60 10 110-14 90-44 180 4 70 34 130 12 80-30 160 2 70 28 170 16v48z'/%3E%3C/svg%3E")
+      repeat-x 0 100%/900px 6.5rem;
+    animation: hills 60s linear infinite;
+  }
+  .hills.far {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 144' preserveAspectRatio='none'%3E%3Cpath fill='%232b323b' d='M0 144V70q60-50 130-26 60 20 120-14 70-42 140 10 60 40 130 10 90-46 170 6 60 34 110 10 60-26 100 4v74z'/%3E%3C/svg%3E");
+    background-size: 900px 9rem;
+    animation-duration: 110s;
+  }
+  .vehicle {
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 9rem;
+    max-width: none;
+    pointer-events: none;
+    transform: translateX(-12rem);
+    animation: drive 20s linear infinite backwards;
+  }
+  .vehicle:nth-of-type(2) {
+    animation-delay: 5s;
+  }
+  .vehicle:nth-of-type(3) {
+    animation-delay: 10s;
+  }
+  .vehicle:nth-of-type(4) {
+    animation-delay: 15s;
+  }
+  .still .hills,
+  .still .vehicle {
+    animation-play-state: paused;
+  }
+  /* The sign beside the road: first a picture, then the 3D one in its place */
+  .stand {
+    position: absolute;
+    bottom: 5px;
+    inset-inline-end: max(1rem, calc(50% - 33rem));
+    width: 9.5rem;
+    height: 14.5rem;
+  }
+  .stand::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 4px);
+    width: 8px;
+    height: 6rem;
+    background: var(--color-post);
+  }
+  .stand img {
+    position: relative;
+    width: 8.5rem;
+    height: 8.5rem;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+  .stand canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .stand.ready canvas {
+    opacity: 1;
+  }
+  .stand.ready::before,
+  .stand.ready img {
+    visibility: hidden;
+  }
+  @media (min-width: 48rem) {
+    .vehicle {
+      width: 12rem;
+    }
+    .stand {
+      width: 11rem;
+      height: 16.5rem;
+    }
+  }
+
+  .posts::before,
+  .posts::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 10px;
+    height: 4rem;
+    background: linear-gradient(90deg, #a9b3be, var(--color-post) 45%, #6d7884);
+  }
+  .posts::before {
+    inset-inline-start: 18%;
+  }
+  .posts::after {
+    inset-inline-end: 18%;
+  }
+  .sign {
+    background: var(--color-sign);
+    box-shadow:
+      inset 0 0 0 4px var(--color-sign),
+      inset 0 0 0 7px #fff;
+  }
+  .sign:hover {
+    background: var(--color-sign-dark);
+    box-shadow:
+      inset 0 0 0 4px var(--color-sign-dark),
+      inset 0 0 0 7px var(--color-line);
+  }
+
+  .lane {
+    background: repeating-linear-gradient(90deg, var(--color-line) 0 14px, transparent 14px 22px);
+    transition: width 0.3s ease-out;
+  }
+  [data-theme='dark'] .picture {
+    padding: 0.75rem;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .shake {
+    animation: shake 0.35s linear;
+  }
+  .lamp {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lamp 0.4s ease-out;
+  }
+  .pop {
+    animation: pop 0.18s ease-out;
+  }
+}
+
+@keyframes hills {
+  to {
+    transform: translateX(-900px);
+  }
+}
+@keyframes drive {
+  from {
+    transform: translateX(-12rem);
+  }
+  24%,
+  to {
+    transform: translateX(100vw);
+  }
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+@keyframes lamp {
+  0% {
+    transform: scale(0.3);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .sign {
+    border: 3px solid;
+  }
+  .lane {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .vehicle:nth-of-type(1) {
+    transform: translateX(56vw);
+  }
+}

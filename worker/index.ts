@@ -1,9 +1,13 @@
+type Env = { ASSETS: Fetcher };
+
 // Only the home page passes here. WhatsApp and Google need full addresses, and the site does not know its own
 export default {
-  async fetch(request, env) {
+  async fetch(request: Request, env: Env): Promise<Response> {
     const page = await env.ASSETS.fetch(request);
     const { origin, hostname } = new URL(request.url);
-    const full = (name) => ({ element: (tag) => tag.setAttribute(name, origin + tag.getAttribute(name)) });
+    const full = (name: string) => ({
+      element: (tag: Element) => void tag.setAttribute(name, origin + tag.getAttribute(name)),
+    });
     const answer = new HTMLRewriter()
       .on('meta[property="og:url"], meta[property="og:image"]', full('content'))
       .on('link[rel="canonical"]', full('href'))

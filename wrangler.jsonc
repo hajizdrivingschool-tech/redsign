@@ -1,11 +1,12 @@
 {
   "name": "asilat-siyaqa-new",
-  "main": "worker.js",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-24",
+  "build": { "command": "npm run build" },
   "assets": {
-    "directory": "./",
+    "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/"]
-  }
+    "run_worker_first": ["/"],
+  },
 }
