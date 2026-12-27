@@ -1,4 +1,6 @@
+# Google does not show this trial copy. When it becomes the real site, delete the X-Robots-Tag line
 /*
+  X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

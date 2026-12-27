@@ -1,13 +1,13 @@
 import { keep } from './quiz';
 
-// The colors are in style.css. The first one is the standard
+// The colors are in style.css. The first one is the standard, also in public/theme.js
 export const palettes = [
-  { id: 'road', name: 'الطريق' },
-  { id: 'highway', name: 'الأوتوستراد' },
-  { id: 'deep', name: 'بحر غامق' },
   { id: 'sabah', name: 'الصباح' },
   { id: 'shams', name: 'الشمس' },
   { id: 'bahr', name: 'البحر' },
+  { id: 'road', name: 'الطريق' },
+  { id: 'highway', name: 'الأوتوستراد' },
+  { id: 'deep', name: 'بحر غامق' },
 ];
 
 // The bar of the browser gets the color of the sky

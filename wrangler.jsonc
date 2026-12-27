@@ -1,5 +1,5 @@
 {
-  "name": "asilat-siyaqa-new",
+  "name": "redsign",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-24",
   "build": { "command": "npm run build" },

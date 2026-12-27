@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 import { App } from '../src/App';
 import { categories } from '../src/data';
@@ -193,4 +194,15 @@ test('home can restart everything, and keeps the chosen colors', () => {
   expect(localStorage.getItem('dq-palette')).toBe('shams');
   open('#/small-buses/1');
   expect(screen.getByText('جاوبت على 0 من 31')).toBeTruthy();
+});
+
+test('a first visit starts with the bright morning colors', () => {
+  const page = document.documentElement.dataset;
+  const load = () => new Function(readFileSync('public/theme.js', 'utf8'))();
+  load();
+  expect([page.theme, page.palette]).toEqual(['light', palettes[0].id]);
+  localStorage.setItem('dq-theme', 'dark');
+  localStorage.setItem('dq-palette', 'road');
+  load();
+  expect([page.theme, page.palette]).toEqual(['dark', 'road']);
 });

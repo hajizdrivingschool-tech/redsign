@@ -1,14 +1,10 @@
-// Before the page is drawn, so it does not flash: the student's choice, or the phone's own setting
+// Before the page is drawn, so it does not flash: what the student chose, or the light blue morning
 (function () {
-  var chosen = null;
+  var page = document.documentElement.dataset;
+  page.theme = 'light';
+  page.palette = 'sabah';
   try {
-    chosen = localStorage.getItem('dq-theme');
-  } catch (e) {}
-  if (chosen !== 'dark' && chosen !== 'light')
-    chosen = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  document.documentElement.dataset.theme = chosen;
-  // The colors that were picked with the color button
-  try {
-    document.documentElement.dataset.palette = localStorage.getItem('dq-palette') || 'road';
+    if (localStorage.getItem('dq-theme') === 'dark') page.theme = 'dark';
+    page.palette = localStorage.getItem('dq-palette') || page.palette;
   } catch (e) {}
 })();
