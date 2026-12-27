@@ -4,3 +4,7 @@ wrangler.jsonc
 .assetsignore
 questions/
 .wrangler
+
+worker.js
+docs/
+src/

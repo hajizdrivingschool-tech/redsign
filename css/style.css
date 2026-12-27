@@ -7,43 +7,85 @@
 
 /* The colors of a Lebanese road: asphalt, blue signs, yellow lines */
 :root{
-  --asphalt:#23282f; --sign:#0b4da2; --sign-dark:#083b7e; --line:#f8b90c; --page:#e6ebf0; --post:#8b96a3;
-  --ink:#1b2027; --quiet:#525c68; --edge:#7d8894; --hair:#cdd5dd;
+  color-scheme:light;
+  --asphalt:#23282f; --sign:#0b4da2; --sign-dark:#083b7e; --line:#f8b90c; --post:#8b96a3;
+  --page:#e6ebf0; --card:#fff; --ink:#1b2027; --quiet:#525c68; --edge:#7d8894; --hair:#cdd5dd;
+  --link:#0b4da2; --hover:#e3ecf8;
   --green:#12693c; --green-bg:#e0f3e8; --red:#a81526; --red-bg:#fce6e8;
+  --fast:.18s ease-out; --slow:.3s ease-out;
+}
+/* The same road at night. Closer things are lighter */
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --asphalt:#0c0f13; --page:#181d23; --card:#252c34; --ink:#edf1f5; --quiet:#b0bac5; --edge:#7f8b98; --hair:#3d4752;
+  --link:#a3c8ff; --hover:#2f3a47;
+  --green:#8ae0ad; --green-bg:#16341f; --red:#ffb3ba; --red-bg:#42191f;
 }
 *{box-sizing:border-box}
 html{background:var(--asphalt);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.7 Plex,Tahoma,Arial,sans-serif}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1rem/1.7 Plex,Tahoma,Arial,sans-serif}
 #app{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 main{flex:1;width:100%}
 .wrap{max-width:68rem;margin-inline:auto;padding-inline:1rem}
-h1,h2,.sign b,.brand,.number{font-family:Kufi,Tahoma,Arial,sans-serif;line-height:1.5;margin:0}
+h1,h2{overflow-wrap:anywhere}
+h1,h2,.sign b,.brand,.number{font-family:Kufi,Tahoma,Arial,sans-serif;line-height:1.4;margin:0}
 p,ul,ol{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:inherit}
 h1:focus{outline:none}
-:focus-visible{outline:3px solid var(--sign);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
 .road :focus-visible{outline-color:var(--line)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.5rem 1.25rem;border:2px solid var(--sign);border-radius:8px;background:#fff;color:var(--sign);font:600 1.0625rem/1.4 Plex,Tahoma,Arial,sans-serif;text-decoration:none;cursor:pointer}
-.button:hover{background:#dfe9f6}
-.button.blue{background:var(--sign);color:#fff}
+.button{max-width:100%;transition:background-color var(--fast);display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.5rem 1.25rem;border:2px solid var(--link);border-radius:8px;background:var(--card);color:var(--link);font:600 1rem/1.4 Plex,Tahoma,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.button:hover{background:var(--hover)}
+.button.blue{background:var(--sign);border-color:var(--sign);color:#fff}
 .button.blue:hover{background:var(--sign-dark)}
-.button.yellow{flex-direction:column;align-items:flex-start;background:var(--line);border-color:var(--line);color:var(--ink)}
+.button.yellow{flex-direction:column;align-items:flex-start;background:var(--line);border-color:var(--line);color:#1b2027}
 .button.yellow:hover{background:#ffcb3d}
-.button.yellow span{font-weight:400;font-size:.9375rem}
+.button.yellow span{font-weight:400;font-size:.875rem}
 
 /* Asphalt with the yellow line of the middle */
 .road{position:relative;background:var(--asphalt);color:#fff}
 .road::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:repeating-linear-gradient(90deg,var(--line) 0 34px,transparent 34px 58px)}
-header.road{padding:1.25rem 0 2.25rem}
-.brand{font-weight:600;font-size:.9375rem;color:var(--line);text-align:end}
-header.road h1{max-width:18em;margin-top:.75rem;font-size:clamp(1.625rem,1.2rem + 2.2vw,2.75rem);font-weight:800;text-wrap:balance}
+header.road{padding:1.25rem 0 0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-weight:600;color:var(--line)}
+.chip{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 .75rem;border:1.5px solid #8b96a3;border-radius:8px;background:none;color:#fff;font:600 .875rem/1 Plex,Tahoma,Arial,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--line)}
+.chip svg{width:1.125rem;height:1.125rem;fill:currentColor}
+.tools{display:flex;gap:.5rem}
+.chip svg .waves,.chip svg .off{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+[aria-pressed=true] .off,[aria-pressed=false] .waves{display:none}
+.skip{position:absolute;inset-inline-start:1rem;top:-6rem;z-index:5}
+.skip:focus{top:1rem}
+header.road h1{max-width:18em;margin-top:.75rem;font-size:1.875rem;font-weight:800;text-wrap:balance}
 .lead{margin:.5rem 0 1.25rem;color:#d5dbe2;font-size:1.125rem}
 .home{flex:none}
 .foot{flex:1;padding:1.5rem 0 2rem;text-align:center}
 .foot::after{inset:0 0 auto}
+
+/* The road: vehicles take turns, hills go by, and one sign stands beside it */
+.scene{position:relative;height:15rem;overflow:hidden}
+.scene::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:repeating-linear-gradient(90deg,var(--line) 0 34px,transparent 34px 58px)}
+.hills{position:absolute;bottom:5px;left:0;width:calc(100% + 900px);height:9rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 144' preserveAspectRatio='none'%3E%3Cpath fill='%23333b45' d='M0 144V96q70-34 150-20 60 10 110-14 90-44 180 4 70 34 130 12 80-30 160 2 70 28 170 16v48z'/%3E%3C/svg%3E") repeat-x 0 100%/900px 6.5rem;animation:hills 60s linear infinite}
+.hills.far{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 144' preserveAspectRatio='none'%3E%3Cpath fill='%232b323b' d='M0 144V70q60-50 130-26 60 20 120-14 70-42 140 10 60 40 130 10 90-46 170 6 60 34 110 10 60-26 100 4v74z'/%3E%3C/svg%3E");background-size:900px 9rem;animation-duration:110s}
+@keyframes hills{to{transform:translateX(-900px)}}
+.vehicle{position:absolute;left:0;bottom:-3px;width:9rem;height:auto;pointer-events:none;transform:translateX(-12rem);animation:drive 20s linear infinite backwards}
+.vehicle:nth-of-type(2){animation-delay:5s}
+.vehicle:nth-of-type(3){animation-delay:10s}
+.vehicle:nth-of-type(4){animation-delay:15s}
+@keyframes drive{from{transform:translateX(-12rem)}24%,to{transform:translateX(100vw)}}
+.still .hills,.still .vehicle{animation-play-state:paused}
+.stand{position:absolute;bottom:5px;inset-inline-end:max(1rem,calc(50% - 33rem));width:9.5rem;height:14.5rem}
+.stand::before{content:"";position:absolute;bottom:0;left:calc(50% - 4px);width:8px;height:6rem;background:var(--post)}
+.stand img{position:relative;display:block;width:8.5rem;height:8.5rem;margin:0 auto;object-fit:contain}
+.stand canvas{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;opacity:0;cursor:grab;touch-action:pan-y}
+.stand.ready canvas{opacity:1}
+.stand.ready::before,.stand.ready img{visibility:hidden}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding-block:1rem 1.25rem}
+.controls p{flex:1 1 100%;font-weight:600}
+@media (min-width:48rem){.scene{height:17rem}.stand{width:11rem;height:16.5rem}.vehicle{width:12rem}.controls p{flex:0 1 auto;margin-inline-end:.5rem}}
 
 /* Every section is a road sign on two posts, down to the road */
 .signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19.5rem),1fr));gap:0 1.5rem;padding-top:2rem}
@@ -51,53 +93,68 @@ header.road h1{max-width:18em;margin-top:.75rem;font-size:clamp(1.625rem,1.2rem 
 .signs li::before,.signs li::after{content:"";position:absolute;bottom:0;height:4rem;width:10px;background:linear-gradient(90deg,#a9b3be,var(--post) 45%,#6d7884)}
 .signs li::before{inset-inline-start:18%}
 .signs li::after{inset-inline-end:18%}
-.sign{position:relative;z-index:1;display:flex;align-items:center;gap:1rem;width:100%;min-height:8.25rem;padding:1rem;border-radius:12px;background:var(--sign);color:#fff;text-decoration:none;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 7px #fff}
+.sign{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:1rem;width:100%;min-height:8.25rem;padding:1rem;border-radius:12px;background:var(--sign);color:#fff;text-decoration:none;box-shadow:inset 0 0 0 4px var(--sign),inset 0 0 0 7px #fff}
 .sign:hover{background:var(--sign-dark);box-shadow:inset 0 0 0 4px var(--sign-dark),inset 0 0 0 7px var(--line)}
 .plate{flex:none;display:grid;place-items:center;width:7rem;height:5.75rem;margin-inline-start:.25rem;padding:.35rem;border-radius:6px;background:#fff}
 .plate img{display:block;width:100%;height:auto}
-.words{display:grid;flex:1;min-width:0}
+.words{display:grid;flex:1 1 7.5rem;min-width:0}
 .sign b{font-size:1.25rem;font-weight:700;overflow-wrap:break-word}
-.done{font-size:.9375rem}
+.done{font-size:.875rem}
 .done i,.lane{display:block;height:6px;border-radius:3px;background:rgb(255 255 255/.28);overflow:hidden}
 .done i{margin:.3rem 0 .1rem}
 .done i::before,.lane i{content:"";display:block;width:var(--w);height:100%;background:var(--line)}
 
+.road:has(.scene)::after{content:none}
+
 /* The questions */
 header.small{padding:.75rem 0 1.25rem}
-.small h1{margin-top:0;font-size:clamp(1.5rem,1.2rem + 1.4vw,2.125rem)}
+.small h1{margin-top:0;font-size:1.5rem}
 .back{display:inline-flex;align-items:center;gap:.35rem;min-height:2.75rem;font-weight:600;color:#fff;text-underline-offset:.3em}
 .back svg{width:1.25rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .quiz,.small .wrap{max-width:46rem}
 .parts{display:flex;flex-wrap:wrap;gap:.5rem;padding-top:1.25rem}
-.parts a{display:block;min-width:6.25rem;padding:.4rem .75rem .3rem;border:1.5px solid var(--edge);border-radius:8px;background:#fff;text-align:center;text-decoration:none;font-weight:600;line-height:1.4}
-.parts small{display:block;font-weight:400;font-size:.8125rem;color:var(--quiet)}
-.parts a:hover{border-color:var(--sign)}
+.parts a{display:block;min-width:6.25rem;padding:.4rem .75rem .3rem;border:1.5px solid var(--edge);border-radius:8px;background:var(--card);text-align:center;text-decoration:none;font-weight:600;line-height:1.4}
+.parts small{display:block;font-weight:400;font-size:.875rem;color:var(--quiet)}
+.parts a:hover{border-color:var(--link)}
 .parts a[aria-current]{background:var(--sign);border-color:var(--sign);color:#fff}
 .parts a[aria-current] small{color:#fff}
 .note{margin-top:1.25rem;font-weight:600}
 .progress{position:sticky;top:0;z-index:2;margin:1rem -1rem 0;padding:.75rem 1rem .5rem;background:var(--page);border-bottom:1px solid var(--hair)}
 .lane{height:14px;border-radius:7px;background:var(--asphalt);padding:5px 6px}
-.lane i{height:4px;background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 22px);transition:width .25s ease-out}
-.calm .lane i{transition:none}
-.progress p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;margin-top:.25rem;font-size:.9375rem}
+.lane i{height:4px;background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 22px);transition:width var(--slow)}
+.progress p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1rem;margin-top:.25rem;font-size:.875rem}
 .tally{display:flex;gap:1rem}
 .g{color:var(--green)}
 .r{color:var(--red)}
 .questions{display:grid;gap:1.25rem;padding-top:1.25rem}
-.question{padding:1.25rem 1rem 1rem;border-radius:12px;background:#fff}
+.question{padding:1.5rem 1rem 1rem;border-radius:12px;background:var(--card)}
 .question h2{display:flex;align-items:flex-start;gap:.75rem;font:600 1.125rem/1.7 Plex,Tahoma,Arial,sans-serif}
 .number{flex:none;min-width:2.25rem;padding:0 .4rem;border-radius:5px;background:var(--sign);color:#fff;font-size:1rem;font-weight:700;line-height:1.9;text-align:center}
 .picture{display:block;height:9rem;max-width:100%;margin:1rem auto .25rem;object-fit:contain}
+[data-theme=dark] .picture{padding:.75rem;border-radius:8px;background:#fff}
 .options{display:grid;gap:.625rem;margin-top:1rem}
-.option{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:3.25rem;padding:.65rem 1rem;border:1.5px solid var(--edge);border-radius:8px;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 Plex,Tahoma,Arial,sans-serif;text-align:start;cursor:pointer}
-.option:hover:not([aria-disabled]){border-color:var(--sign);background:#eef4fc}
+.option{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:3.25rem;padding:.65rem 1rem;border:1.5px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink);font:400 1rem/1.7 Plex,Tahoma,Arial,sans-serif;text-align:start;cursor:pointer}
+.option:hover:not([aria-disabled]){border-color:var(--link);background:var(--hover)}
 .option[aria-disabled]{border-color:var(--hair);color:var(--quiet);cursor:default}
 .option.ok{border-color:var(--green);background:var(--green-bg);color:var(--green);font-weight:600}
 .option.bad{border-color:var(--red);background:var(--red-bg);color:var(--red)}
 .mark{position:relative;flex:none;font-size:1.25rem;font-weight:600;line-height:1}
-.end{margin:1.5rem 0 3rem;padding:1.5rem 1.25rem;border-radius:12px;background:#fff;border-top:6px solid var(--line)}
-.end h2{font-size:1.375rem}
+.light{flex:none;width:1.625rem;margin-inline-start:auto;fill:#4a5563}
+.light rect{fill:#14181d;stroke:var(--edge)}
+.light.stop :nth-child(2){fill:#ff4a55}
+.light.wait :nth-child(3){fill:var(--line)}
+.light.go :nth-child(4){fill:#2fd673}
+.fresh .light circle{transform-box:fill-box;transform-origin:center}
+.is-right .light :nth-child(4),.is-wrong .light :nth-child(2){animation:lamp .4s ease-out}
+.is-wrong{animation:buzz .35s linear}
+@keyframes lamp{0%{transform:scale(.3)}60%{transform:scale(1.25)}}
+@keyframes buzz{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.fresh .mark{animation:pop var(--fast)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.end{margin:1.5rem 0 3rem;padding:1.5rem 1.25rem;border-radius:12px;background:var(--card);border-top:6px solid var(--line)}
+.end h2{font-size:1.5rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
 @media (max-width:30rem){.actions .button{width:100%}}
-@media (min-width:48rem){.question{padding:1.5rem}header.road:not(.small){padding:2rem 0 3rem}}
+@media (min-width:48rem){.question{padding:1.5rem}header.road:not(.small){padding-top:1.5rem}header.road h1{font-size:3rem}.small h1{font-size:2.25rem}}
 @media (forced-colors:active){.sign{border:3px solid}.lane i,.done i::before{background:Highlight;forced-color-adjust:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.vehicle:nth-of-type(1){transform:translateX(56vw)}}
