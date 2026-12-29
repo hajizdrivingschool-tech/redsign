@@ -206,3 +206,11 @@ test('a first visit starts with the bright morning colors', () => {
   load();
   expect([page.theme, page.palette]).toEqual(['dark', 'road']);
 });
+
+test('the name of the school and its phone number are at the top of the home page', () => {
+  open('');
+  const header = screen.getByRole('banner');
+  expect(within(header).getByText('مدرسة حجازي للسواقة')).toBeTruthy();
+  const call = within(header).getByRole('link', { name: 'اتصل بالمدرسة: +961 71 441 027' });
+  expect(call.getAttribute('href')).toBe('tel:+96171441027');
+});

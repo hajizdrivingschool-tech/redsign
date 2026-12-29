@@ -1,6 +1,8 @@
 // The name in the header and in the browser tab
 export const brand = 'مدرسة حجازي للسواقة';
 
+export const phone = '+961 71 441 027';
+
 export const t = {
   title: brand,
   headline: 'تمرّن على أسئلة السواقة قبل الامتحان',
@@ -23,6 +25,7 @@ export const t = {
   guess: 'شو معنى هالإشارة؟',
   pause: 'أوقف الحركة',
   play: 'شغّل الحركة',
+  call: 'اتصل بالمدرسة',
   luck: 'بالتوفيق في الامتحان!',
   kept: 'نتائجك محفوظة على جهازك فقط.',
   parts: 'أجزاء الأسئلة',
