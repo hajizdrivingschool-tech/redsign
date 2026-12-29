@@ -24,9 +24,7 @@ export function Home({ categories }: { categories: Category[] }) {
       <header className="sky pt-5 md:pt-6">
         <div className="wrap">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="font-sign leading-[1.4] font-semibold text-brand" dir="ltr">
-              {brand}
-            </p>
+            <p className="font-sign text-xl leading-[1.4] font-bold text-brand md:text-2xl">{brand}</p>
             <span className="flex gap-2">
               <PaletteButton />
               <ThemeButton />

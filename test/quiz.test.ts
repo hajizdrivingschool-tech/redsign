@@ -1,10 +1,14 @@
 import { existsSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { categories } from '../src/data';
-import { link, nameOf, parse, partCount, sizeOf, slug } from '../src/quiz';
+import type { Category } from '../src/quiz';
+import { smallBus } from '../src/data/small-bus';
+import { smallTruck } from '../src/data/small-truck';
+import { publicCar } from '../src/data/public-car';
+import { allOf, link, nameOf, parse, partCount, sizeOf, slug } from '../src/quiz';
 
 test('every question can be answered, and its picture exists', () => {
-  expect(categories.map((c) => c.questions.length)).toEqual([142, 161, 27, 24, 31, 60]);
+  expect(categories.map((c) => c.questions.length)).toEqual([142, 161, 87, 27, 24, 32, 31, 60]);
   expect(new Set(categories.map(slug)).size).toBe(categories.length);
   for (const { title, image, questions } of categories) {
     expect(existsSync(`public${image}`), image).toBe(true);
@@ -21,8 +25,10 @@ test('the results of the first version keep their names', () => {
   expect(categories.map((c) => c.title.en)).toEqual([
     'Traffic signs',
     'Driving law',
+    'Public cars',
     'Motorcycles',
     'Trucks',
+    'Small trucks',
     'Small buses',
     'Practical test',
   ]);
@@ -39,11 +45,29 @@ test('parts of 30, each with its own address', () => {
     expect(parse(wrong, categories), wrong).toBeNull();
 });
 
-test('the answers of the small buses are the ones marked in the file of the school', () => {
-  const marked = 'CBABBACAAABCACCAAABBBACBCAACCAA';
-  const { questions } = categories[4];
-  expect(questions.map(({ answer }) => 'ABC'[answer]).join('')).toBe(marked);
-  // All 31 are on one page
-  expect(partCount(categories[4])).toBe(1);
-  expect(sizeOf({ category: categories[4], part: 0 })).toBe(31);
+test('the answers are the ones marked in the papers of the school', () => {
+  const marked = (category: Category) => category.questions.map(({ answer }) => 'ABC'[answer]).join('');
+  expect(marked(smallBus)).toBe('CBABBACAAABCACCAAABBBACBCAACCAA');
+  expect(marked(smallTruck)).toBe('CACBACABCCABCABCACBACBABABBCAACC');
+  expect(marked(publicCar)).toBe(
+    'BCAAAABCACACACCBAACACAAAACCBBCABABBABAABAAAABBAABABAAABCBABBBBACBAABBBBCCBBBCCCCACCACCA',
+  );
+});
+
+test('31 or 32 questions stay on one page, 87 are in 3 parts', () => {
+  expect([smallBus, smallTruck, publicCar].map(partCount)).toEqual([1, 1, 3]);
+  expect(sizeOf({ category: smallTruck, part: 0 })).toBe(32);
+  expect(nameOf({ category: publicCar, part: 2 })).toBe('61 - 87');
+});
+
+test('"all of the above" is always the last option', () => {
+  const law = categories[1];
+  for (const category of [law, publicCar])
+    for (let part = 0; part < partCount(category); part++)
+      for (const { i, order } of allOf({ category, part })) {
+        const options = order.map((k) => category.questions[i].options[k]);
+        const at = options.findIndex((option) => /^كلّ? ما (ورد|سبق)/.test(option));
+        if (at >= 0) expect(at, options.join()).toBe(options.length - 1);
+        expect([...order].sort()).toEqual(options.map((_, k) => k));
+      }
 });

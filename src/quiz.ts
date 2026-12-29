@@ -70,9 +70,16 @@ export function count(category: Category, items: Item[]) {
   return { all: items.length, done: done.length, right, wrong: done.length - right };
 }
 
+// "All of the above" only makes sense as the last option
+const isAllAbove = (option: string) => /^كلّ? ما (ورد|سبق)/.test(option);
+function mixOptions(options: string[]): number[] {
+  const order = shuffle(options.map((_, k) => k));
+  return [...order.filter((k) => !isAllAbove(options[k])), ...order.filter((k) => isAllAbove(options[k]))];
+}
+
 // Questions and options in a new order every time, so nobody learns only the places
 export const fresh = (category: Category, places: number[]): Item[] =>
-  shuffle(places).map((i) => ({ i, order: shuffle(category.questions[i].options.map((_, k) => k)), pick: null }));
+  shuffle(places).map((i) => ({ i, order: mixOptions(category.questions[i].options), pick: null }));
 const placesOf = (place: Place) => Array.from({ length: sizeOf(place) }, (_, k) => place.part * partSize + k);
 export const allOf = (place: Place) => fresh(place.category, placesOf(place));
 

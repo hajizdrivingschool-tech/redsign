@@ -6,7 +6,7 @@ import { App } from '../src/App';
 import { categories } from '../src/data';
 import { palettes } from '../src/palette';
 
-const bus = categories[4];
+const bus = categories[6];
 const open = (hash = '') => {
   cleanup();
   history.replaceState(null, '', `/${hash}`);

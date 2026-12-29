@@ -1,8 +1,8 @@
-// The name in the header
-export const brand = 'HijaziSchool';
+// The name in the header and in the browser tab
+export const brand = 'مدرسة حجازي للسواقة';
 
 export const t = {
-  title: 'أسئلة السياقة',
+  title: brand,
   headline: 'تمرّن على أسئلة السواقة قبل الامتحان',
   lead: (total: number) => `${total} سؤال. اختر قسماً، جاوب، واعرف الجواب الصحيح فوراً.`,
   skip: 'انتقل إلى الأسئلة',
